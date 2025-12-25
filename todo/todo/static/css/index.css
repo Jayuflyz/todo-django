@@ -1,0 +1,171 @@
+/* --- index.css : Global & Auth Layouts --- */
+
+/* 1. GLOBAL RESET & TYPOGRAPHY */
+* {
+    box-sizing: border-box; /* CRITICAL: Fixes misalignment issues */
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: #0f172a; /* Corporate Dark Navy */
+    color: #f1f5f9; /* Off-white text */
+}
+
+/* 2. MAIN CONTAINER (The Background) */
+.signup-login {
+    width: 100%;
+    min-height: 100vh;
+    background-color: #0f172a;
+    background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px; /* Prevents edge touching on mobile */
+}
+
+/* 3. THE CARD (Shared by Login, Signup, and Todo) */
+.signup-box, .signup-box1 {
+    background-color: #1e293b; /* Slate 800 (Card Bg) */
+    width: 100%;
+    max-width: 450px; /* Professional Standard Width */
+    height: auto;
+    min-height: 500px; /* Allow growth */
+    
+    border-radius: 12px; /* Smooth corners */
+    border: 1px solid #334155; /* Subtle border */
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); /* Deep Shadow */
+    
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    /* Center content vertically if needed, but usually top-aligned is better for forms */
+    align-items: center; 
+}
+
+/* 4. TYPOGRAPHY */
+.heading {
+    font-size: 28px;
+    font-weight: 700;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+/* Divider Line */
+.line {
+    width: 100%;
+    height: 1px;
+    background-color: #334155;
+    margin: 20px 0;
+}
+
+/* 5. FORM ELEMENTS */
+
+/* The wrapper div for inputs in Login/Signup */
+.field {
+    width: 100%;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Aligns labels to left */
+}
+
+/* Labels (The <b> tag) */
+b {
+    font-size: 14px;
+    color: #ffffff; /* Muted Slate Text */
+    margin-bottom: 8px;
+    font-weight: 500;
+    display: block;
+    width: 100%;
+}
+
+/* OVERRIDE FOR YOUR INLINE STYLE (margin-left: 130px) */
+/* This forces the "Don't have an account?" text to center properly */
+b[style] {
+    margin-left: 0 !important; 
+    text-align: center !important;
+    margin-top: 10px;
+}
+
+/* INPUT FIELD (.inp) */
+.inp {
+    width: 100%;
+    height: 50px; 
+    padding: 0 15px;
+    
+    background-color: #eee7e7; /* Darker Input Bg */
+    border: 1px solid #334155;
+    border-radius: 6px;
+    
+    color: #050000;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.inp:focus {
+    border-color: #3b82f6; /* Corporate Blue Focus */
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.inp::placeholder {
+    color: #64748b; /* Muted Placeholder */
+}
+
+/* SUBMIT BUTTON (.submit-button) */
+.submit-button {
+    width: 100%;
+    height: 50px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); /* Blue Gradient */
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.submit-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+}
+
+/* LINKS (.anc) */
+.anc {
+    color: #3b82f6;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    display: block;
+    text-align: center;
+    width: 100%;
+    margin-top: 5px;
+}
+
+.anc:hover {
+    text-decoration: underline;
+    color: #60a5fa;
+}
+
+/* Responsive Fixes */
+@media (max-width: 600px) {
+    .signup-box, .signup-box1 {
+        padding: 25px;
+        width: 100%;
+    }
+}

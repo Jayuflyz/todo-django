@@ -1,0 +1,140 @@
+/* --- styles.css : Todo App Specifics --- */
+
+/* Todo Header Layout */
+.heads {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #334155;
+    padding-bottom: 15px;
+}
+
+/* Header Text override for Todo */
+.heads .heading {
+    font-size: 18px;
+    margin: 0;
+    color: #94a3b8;
+    text-align: left;
+}
+
+/* Sign Out Icon */
+.sign {
+    color: #ef4444; /* Red for logout */
+    font-size: 20px;
+    transition: color 0.2s;
+}
+
+.sign:hover {
+    color: #dc2626;
+}
+
+/* User Greeting */
+h1 {
+    font-size: 24px;
+    color: #fff;
+    margin: 0 0 20px 0;
+    text-align: center;
+}
+
+/* SCROLL AREA (.scr) */
+/* This limits the height of the todo list so the page doesn't grow forever */
+.scr {
+    overflow-y: auto;
+    max-height: 600px;
+    padding-right: 5px; /* Space for scrollbar */
+}
+
+/* Custom Scrollbar */
+.scr::-webkit-scrollbar {
+    width: 6px;
+}
+.scr::-webkit-scrollbar-track {
+    background: #0f172a;
+    border-radius: 3px;
+}
+.scr::-webkit-scrollbar-thumb {
+    background: #475569;
+    border-radius: 3px;
+}
+
+/* --- THE TODO ITEM ROW --- */
+.Todo {
+    background-color: #334155; /* Slightly lighter than card */
+    color: #f1f5f9;
+    
+    display: flex;
+    justify-content: space-between; /* Pushes text left, icons right */
+    align-items: center;
+    
+    padding: 15px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    
+    transition: transform 0.2s ease;
+    width: 100%; /* Ensure full width */
+}
+
+.Todo:hover {
+    transform: translateX(4px);
+    background-color: #475569;
+}
+
+/* Todo Text */
+.Todo p {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 500;
+    padding-right: 15px;
+    word-break: break-word; /* Prevent long words breaking layout */
+    text-align: left;
+    flex: 1;
+}
+
+/* Status Borders */
+.todo-green {
+    border-left: 5px solid #10b981; /* Success Green */
+}
+
+.todo-red {
+    border-left: 5px solid #f59e0b; /* Amber/Orange for pending */
+}
+
+/* Completed Text */
+.completed {
+    text-decoration: line-through;
+    color: #94a3b8; /* Dimmed text */
+}
+
+/* Action Icons Wrapper */
+.Todo div {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+/* Edit Icon */
+.fa-pen-to-square {
+    color: #38bdf8; /* Light Blue */
+    font-size: 16px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+/* Delete Icon */
+.fa-trash {
+    color: #f87171; /* Soft Red */
+    font-size: 16px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.fa-pen-to-square:hover, .fa-trash:hover {
+    opacity: 0.7;
+}
+
+/* Specific fix for the Update Form in Edit Page */
+input[type="hidden"] {
+    display: none;
+}
